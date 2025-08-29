@@ -1,0 +1,32 @@
+---
+- name: Configure web server
+  hosts: web
+  become: true
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure Nginx is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy a simple index page
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+            <head><title>Terraform + Ansible</title></head>
+            <body>
+              <h1>Deployed with Terraform + Ansible 🚀</h1>
+              <p>Instance: {{ ansible_hostname }}</p>
+            </body>
+          </html>
